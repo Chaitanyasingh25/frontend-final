@@ -81,50 +81,50 @@ export const InvoiceList = ({
         </div>
       </div>
 
-    
-      <div className="flex-1 overflow-y-auto pb-6 space-y-2 pr-2 scrollbar-hide">
-        {filteredInvoices.length === 0 ? (
-          <div className="text-sm text-muted-foreground text-center pt-4">
-            No results found.
-          </div>
-        ) : (
-          filteredInvoices.map((invoice) => (
-            <div
-              key={invoice.id}
-              onClick={() => onSelectInvoice(invoice)}
-              className={`flex flex-col cursor-pointer transition-colors ${
-                selectedInvoiceId === invoice.id
-                  ? "border-l-4 border-blue-600 bg-blue-50 pl-3 pr-4 py-3 rounded-r-lg"
-                  : "pl-4 pr-4 py-3 border border-border rounded-lg hover:bg-muted/50"
-              }`}
+      <div className="flex-1 overflow-y-auto pb-6 pr-2 scrollbar-hide">
+  {filteredInvoices.length === 0 ? (
+    <div className="text-sm text-muted-foreground text-center pt-4">
+      No results found.
+    </div>
+  ) : (
+    filteredInvoices.map((invoice) => (
+      <div
+        key={invoice.id}
+        onClick={() => onSelectInvoice(invoice)}
+        className={`flex flex-col cursor-pointer transition-colors ${
+          selectedInvoiceId === invoice.id
+            ? "border-l-4 border-blue-600 bg-gray-100 pl-3 pr-4 py-3 rounded-r-lg"
+            : "pl-4 pr-4 py-3 border border-border rounded-lg hover:bg-muted/50"
+        }`}
+      >
+        <div className="flex items-start justify-between mb-1">
+          <div className="flex items-center gap-1">
+            <Badge
+              variant="secondary"
+              className={`text-xs px-2 py-1 ${getStatusClass(invoice.status)}`}
             >
-              <div className="flex items-start justify-between mb-1">
-                <div className="flex items-center gap-1">
-                  <Badge
-                    variant="secondary"
-                    className={`text-xs px-2 py-1 ${getStatusClass(invoice.status)}`}
-                  >
-                    {invoice.status}
-                  </Badge>
-                  {invoice.warning && (
-                    <AlertTriangle className="text-yellow-600 w-4 h-4 ml-1" />
-                  )}
-                </div>
-                <span className="text-xs text-muted-foreground">{invoice.date}</span>
-              </div>
+              {invoice.status}
+            </Badge>
+            {invoice.warning && (
+              <AlertTriangle className="text-yellow-600 w-4 h-4 ml-1" />
+            )}
+          </div>
+          <span className="text-xs text-muted-foreground">{invoice.date}</span>
+        </div>
 
-              <h3 className="font-medium text-sm text-foreground mb-1">
-                {invoice.company}
-              </h3>
+        <h3 className="font-medium text-sm text-foreground mb-1">
+          {invoice.company}
+        </h3>
 
-              <div className="text-xs text-muted-foreground space-x-4">
-                <span>📋 {invoice.poNumber}</span>
-                <span>💼 {invoice.jobNumber}</span>
-              </div>
-            </div>
-          ))
-        )}
+        <div className="text-xs text-muted-foreground space-x-4">
+          <span>📋 {invoice.poNumber}</span>
+          <span>💼 {invoice.jobNumber}</span>
+        </div>
       </div>
+    ))
+  )}
+</div>
+
     </div>
   );
 };

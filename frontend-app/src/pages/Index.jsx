@@ -1,6 +1,5 @@
+// src/pages/Index.jsx
 import { useState, useRef, useEffect, useMemo } from "react";
-import { Sidebar } from "../components/Sidebar.jsx";
-import { Header } from "../components/Header.jsx";
 import { InvoiceList } from "../components/invoice/InvoiceList.jsx";
 import { InvoiceDocument } from "../components/invoice/InvoiceDocument.jsx";
 import { InvoiceDetails } from "../components/invoice/InvoiceDetails.jsx";
@@ -18,54 +17,39 @@ const Index = () => {
   const [detailsTab, setDetailsTab] = useState("Summary");
   const [invoiceTab, setInvoiceTab] = useState("All");
 
-  // 👉 Ensure every invoice has a previewUrl that points to a unique PDF
-  //    If your data already has previewUrl, it will be preserved.
   const invoices = useMemo(
     () =>
       (rawInvoices || []).map((inv) => ({
         ...inv,
-        previewUrl:
-          inv.previewUrl || `/invoices/${encodeURIComponent(inv.id)}.pdf`,
+        previewUrl: inv.previewUrl || `/invoices/${encodeURIComponent(inv.id)}.pdf`,
       })),
     []
   );
 
   useEffect(() => {
-    if (invoices.length > 0) {
-      setSelectedInvoice(invoices[0]);
-    }
+    if (invoices.length > 0) setSelectedInvoice(invoices[0]);
   }, [invoices]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
       if (!containerRef.current) return;
-
       if (isResizingList.current) {
-        const newWidth =
-          e.clientX - containerRef.current.getBoundingClientRect().left;
-        if (newWidth >= 200 && newWidth <= 400) {
-          setListWidth(newWidth);
-        }
+        const newWidth = e.clientX - containerRef.current.getBoundingClientRect().left;
+        if (newWidth >= 200 && newWidth <= 400) setListWidth(newWidth);
       }
-
       if (isResizingDoc.current) {
         const left = containerRef.current.getBoundingClientRect().left;
         const newDocStart = listWidth + 5;
         const newDocWidth = e.clientX - left - newDocStart;
-        if (newDocWidth >= 300 && newDocWidth <= 700) {
-          setDocWidth(newDocWidth);
-        }
+        if (newDocWidth >= 300 && newDocWidth <= 700) setDocWidth(newDocWidth);
       }
     };
-
     const stopResizing = () => {
       isResizingList.current = false;
       isResizingDoc.current = false;
     };
-
     window.addEventListener("mousemove", handleMouseMove);
     window.addEventListener("mouseup", stopResizing);
-
     return () => {
       window.removeEventListener("mousemove", handleMouseMove);
       window.removeEventListener("mouseup", stopResizing);
@@ -73,69 +57,64 @@ const Index = () => {
   }, [listWidth]);
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-muted">
-      <Sidebar />
-      <div className="flex flex-col flex-1 overflow-hidden">
-        <Header />
-        <div className="flex flex-1 overflow-hidden" ref={containerRef}>
-          {/* Left: List + Document */}
+    // Just the middle content (DefaultLayout provides header/sidebar)
+    <div className="flex h-full w-full overflow-hidden" ref={containerRef}>
+      {/* Left: List + Document */}
+      <div
+        className="flex flex-col bg-white border-r border-border overflow-hidden"
+        style={{ width: listWidth + docWidth + 10 }}
+      >
+        {/* Tabs above list */}
+        <div className="border-b border-border bg-white">
+          <InvoiceTabs
+            activeTab={invoiceTab}
+            onTabChange={setInvoiceTab}
+            invoices={invoices}
+          />
+        </div>
+
+        <div className="flex flex-1 overflow-hidden">
+          {/* Invoice list */}
           <div
-            className="flex flex-col bg-white border-r border-border overflow-hidden"
-            style={{ width: listWidth + docWidth + 10 }}
+            style={{ width: listWidth }}
+            className="border-r border-border overflow-y-auto bg-white"
           >
-            {/* Tabs above list */}
-            <div className="border-b border-border bg-white">
-              <InvoiceTabs
-                activeTab={invoiceTab}
-                onTabChange={setInvoiceTab}
-                invoices={invoices}
-              />
-            </div>
-
-            <div className="flex flex-1 overflow-hidden">
-              {/* Invoice list */}
-              <div
-                style={{ width: listWidth }}
-                className="border-r border-border overflow-y-auto bg-white"
-              >
-                <InvoiceList
-                  invoices={invoices}
-                  activeTab={invoiceTab}
-                  selectedInvoiceId={selectedInvoice?.id}
-                  onSelectInvoice={(inv) => setSelectedInvoice(inv)}
-                />
-              </div>
-
-              {/* Resizer */}
-              <div
-                onMouseDown={() => (isResizingList.current = true)}
-                className="w-1 cursor-col-resize bg-border"
-              />
-
-              {/* PDF document */}
-              <div style={{ width: docWidth }} className="overflow-y-auto">
-                <InvoiceDocument invoice={selectedInvoice} />
-              </div>
-            </div>
+            <InvoiceList
+              invoices={invoices}
+              activeTab={invoiceTab}
+              selectedInvoiceId={selectedInvoice?.id}
+              onSelectInvoice={(inv) => setSelectedInvoice(inv)}
+            />
           </div>
 
           {/* Resizer */}
           <div
-            onMouseDown={() => (isResizingDoc.current = true)}
+            onMouseDown={() => (isResizingList.current = true)}
             className="w-1 cursor-col-resize bg-border"
           />
 
-          {/* Right: Details */}
-          <div className="flex-1 overflow-y-auto">
-            <InvoiceDetails
-              invoice={selectedInvoice}
-              onNext={() => {}}
-              onPrev={() => {}}
-              activeTab={detailsTab}
-              onTabChange={setDetailsTab}
-            />
+          {/* PDF document */}
+          <div style={{ width: docWidth }} className="overflow-y-auto">
+            <InvoiceDocument invoice={selectedInvoice} />
           </div>
         </div>
+      </div>
+
+      {/* Resizer */}
+      <div
+        onMouseDown={() => (isResizingDoc.current = true)}
+        className="w-1 cursor-col-resize bg-border"
+      />
+
+      {/* Right: Details */}
+      <div className="flex-1 overflow-y-auto">
+        <InvoiceDetails
+          invoice={selectedInvoice}
+          onNext={() => {}}
+          onPrev={() => {}}
+          activeTab={detailsTab}
+          onTabChange={setDetailsTab}
+        />
       </div>
     </div>
   );

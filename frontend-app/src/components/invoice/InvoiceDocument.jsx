@@ -9,6 +9,8 @@ import {
   Printer,
   ExternalLink,
   File,
+  CirclePlus,
+  CircleMinus,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import * as pdfjsLib from "pdfjs-dist";
@@ -152,66 +154,74 @@ export const InvoiceDocument = ({ invoice }) => {
   return (
     <div className="relative flex flex-col h-full">
 
-      <div className="flex items-center justify-between px-3 py-3 border-b border-gray-200 bg-white text-sm">
+      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200 bg-white text-sm">
 
         <div className="flex items-center">
 
           <button onClick={() => handleScroll("up")} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition">
-            <ChevronDown className="w-5 h-5" />
+            <ChevronDown className="w-4 h-4" />
           </button>
 
-          <div className="mx-1 px-3 py-2 text-gray-800 select-none text-l">
-            {currentPage} of {pageCount}
-          </div>
+          <div className="mx-2 text-sm text-gray-700 font-medium min-w-[40px] text-center">
+              {currentPage} of {pageCount}
+            </div>
 
           <button onClick={() => handleScroll("down")} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition">
-            <ChevronUp className="w-5 h-5" />
+            <ChevronUp className="w-4 h-4" />
           </button>
 
-          <div className="mx-2 h-8 w-px bg-gray-300" />
+          <div className="mx-2 self-stretch w-px bg-gray-300" />
 
-          <div className="flex items-center gap-1.5">
-            <button onClick={handleZoomOut} className="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" aria-label="Zoom out">
-              <ZoomOut className="w-5 h-6"  />
+          <div className="flex items-center">
+             <button 
+              onClick={handleZoomOut} 
+              className="flex items-center justify-center w-8 h-8 text-gray-600 hover:bg-gray-50 rounded-l-full transition-colors"
+              title="Zoom out"
+            >
+              <CircleMinus className="w-4 h-4" />
             </button>
-            <span className="w-10 text-center text-gray-800 text-l">
+            <span className="text-center text-gray-800 text-l">
               {Math.round(zoom * 100)}%
             </span>
-            <button onClick={handleZoomIn} className="w-6 h-6 rounded-full border border-gray-300 flex items-center justify-center hover:bg-gray-50" aria-label="Zoom in">
-              <ZoomIn className="w-5 h-6"  />
+            <button 
+              onClick={handleZoomIn} 
+              className="flex items-center justify-center w-8 h-8 text-gray-600 hover:bg-gray-50 rounded-r-full transition-colors"
+              title="Zoom in"
+            >
+              <CirclePlus className="w-4 h-4" />
             </button>
+          </div>  
+          
+          <div className="mx-2 self-stretch w-px bg-gray-300" />
+
+          <div className="flex items-center gap-2">
+        {[
+          { onClick: handleRotateLeft, Icon: RotateCcw, title: "Rotate counterclockwise" },
+          { onClick: handleRotateRight, Icon: RotateCw, title: "Rotate clockwise" },
+          { onClick: handlePrint, Icon: Printer, title: "Print" },
+          { onClick: handleDownload, Icon: Download, title: "Download" },
+          { onClick: openExternal, Icon: ExternalLink, title: "Open in new tab" },
+        ].map(({ onClick, Icon, title }, idx) => (
+          <button
+            key={idx}
+            onClick={onClick}
+            className="flex items-center justify-center w-8 h-8 bg-gray-50 hover:bg-gray-200  rounded-[7px] transition-colors"
+            title={title}
+          >
+            <Icon className="w-4 h-4 text-gray-700" strokeWidth={2.4} />
+          </button>
+        ))}
           </div>
 
-          <div className="mx-2 h-8 w-px bg-gray-300" />
-
-          <div className="flex items-center gap-1.5">
-            <button onClick={handleRotateLeft} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition" title="Rotate left">
-              <RotateCcw className="w-5 h-6" />
-            </button>
-            <button onClick={handleRotateRight} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition" title="Rotate right">
-              <RotateCw className="w-5 h-6"  />
-            </button>
-            <button onClick={handlePrint} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition" title="Print">
-              <Printer className="w-5 h-6"  />
-            </button>
-            <button onClick={handleDownload} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition" title="Download">
-              <Download className="w-5 h-6"  />
-            </button>
-            <button onClick={openExternal} className="flex items-center justify-center w-8 h-8 rounded-md hover:bg-gray-100 transition" title="Open in new tab">
-              <ExternalLink className="w-5 h-6"  />
-            </button>
-          </div>
         </div>
       </div>
 
       <div
         ref={scrollContainerRef}
-        className="flex-1 p-6 bg-muted overflow-auto custom-scroll"
+        className="flex-1 p-5 bg-muted overflow-auto custom-scroll"
       >
-        <div className="max-w-4xl mx-auto rounded-md bg-white shadow-sm border border-border p-2">
-          <div ref={pdfContainerRef} />
-        </div>
-      </div>
+       <div ref={pdfContainerRef} className="flex flex-col items-center" />
+</div>
 
       <button
         onClick={togglePageless}
