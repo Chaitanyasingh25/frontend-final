@@ -22,7 +22,7 @@ export const Header = () => {
 
       <div className="flex items-center gap-4">
    
-        <div className="flex border border-gray-300 rounded-md overflow-hidden">
+        <div className="flex border border-gray-300 rounded-lg overflow-hidden">
           <button
             onClick={() => setActiveView("grid")}
             className={`w-9 h-9 flex items-center justify-center ${

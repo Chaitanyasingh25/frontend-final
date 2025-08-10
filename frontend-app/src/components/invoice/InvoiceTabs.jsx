@@ -1,5 +1,4 @@
 export const InvoiceTabs = ({ activeTab, onTabChange, invoices }) => {
-
   const counts = {
     All: invoices.length,
     Review: invoices.filter((inv) =>
@@ -33,7 +32,9 @@ export const InvoiceTabs = ({ activeTab, onTabChange, invoices }) => {
           }`}
         >
           <span className="text-sm">{tab.label}</span>
-          <span className="text-[13px] font-bold">{tab.count}</span>
+          <span className="bg-gray-50 text-gray-800 text-[12px] font-bold px-2 py-0.5 rounded-lg">
+            {tab.count}
+          </span>
         </button>
       ))}
     </div>

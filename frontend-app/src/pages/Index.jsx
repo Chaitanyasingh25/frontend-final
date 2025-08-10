@@ -1,4 +1,3 @@
-// src/pages/Index.jsx
 import { useState, useRef, useEffect, useMemo } from "react";
 import { InvoiceList } from "../components/invoice/InvoiceList.jsx";
 import { InvoiceDocument } from "../components/invoice/InvoiceDocument.jsx";
@@ -57,14 +56,14 @@ const Index = () => {
   }, [listWidth]);
 
   return (
-    // Just the middle content (DefaultLayout provides header/sidebar)
+   
     <div className="flex h-full w-full overflow-hidden" ref={containerRef}>
-      {/* Left: List + Document */}
+    
       <div
         className="flex flex-col bg-white border-r border-border overflow-hidden"
         style={{ width: listWidth + docWidth + 10 }}
       >
-        {/* Tabs above list */}
+       
         <div className="border-b border-border bg-white">
           <InvoiceTabs
             activeTab={invoiceTab}
@@ -74,10 +73,10 @@ const Index = () => {
         </div>
 
         <div className="flex flex-1 overflow-hidden">
-          {/* Invoice list */}
+       
           <div
             style={{ width: listWidth }}
-            className="border-r border-border overflow-y-auto bg-white"
+            className="overflow-y-auto bg-white"
           >
             <InvoiceList
               invoices={invoices}
@@ -87,26 +86,28 @@ const Index = () => {
             />
           </div>
 
-          {/* Resizer */}
           <div
             onMouseDown={() => (isResizingList.current = true)}
-            className="w-1 cursor-col-resize bg-border"
+            className="w-1 cursor-col-resize bg-transparent"
           />
 
-          {/* PDF document */}
           <div style={{ width: docWidth }} className="overflow-y-auto">
             <InvoiceDocument invoice={selectedInvoice} />
           </div>
         </div>
       </div>
-
-      {/* Resizer */}
+    
       <div
-        onMouseDown={() => (isResizingDoc.current = true)}
-        className="w-1 cursor-col-resize bg-border"
-      />
+  onMouseDown={() => (isResizingDoc.current = true)}
+  className="relative"
+>
+  
+  <div className="absolute top-0 left-[-3px] w-[7px] h-full cursor-col-resize bg-transparent" />
 
-      {/* Right: Details */}
+  
+  <div className="w-px h-full bg-transparent" />
+</div>
+
       <div className="flex-1 overflow-y-auto">
         <InvoiceDetails
           invoice={selectedInvoice}

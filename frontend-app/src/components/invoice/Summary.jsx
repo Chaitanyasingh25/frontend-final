@@ -15,9 +15,18 @@ export const Summary = ({ invoice }) => {
   const [tags, setTags] = useState(["Defaulter", "Paid"]);
   const [inputTag, setInputTag] = useState("");
 
-
   const dateRef = useRef(null);
   const dueDateRef = useRef(null);
+
+
+  const formatDate = (date) => {
+    return date.toISOString().split("T")[0];
+  };
+
+  
+  const defaultDate = new Date(2025, 5, 20); // months are 0-indexed
+  const defaultDueDate = new Date(defaultDate);
+  defaultDueDate.setDate(defaultDueDate.getDate() + 7);
 
   const handleKeyDown = (e) => {
     if (e.key === "Enter" && inputTag.trim()) {
@@ -40,7 +49,7 @@ export const Summary = ({ invoice }) => {
     "focus:border-input";
 
   const flatSelectTrigger =
-    "mt-1 h-10 w-full text-sm rounded-md border border-input bg-white " +
+    "h-10 w-full text-sm rounded-md border border-input bg-white " +
     "outline-none focus:outline-none focus:ring-0 focus:ring-offset-0 " +
     "focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 " +
     "focus:border-input";
@@ -50,9 +59,9 @@ export const Summary = ({ invoice }) => {
       <div>
         <div className="text-lg text-b mb-3">Transaction Details</div>
 
-        <Label>Document Type </Label>
+        <Label>Document Type</Label>
         <Select defaultValue="invoice">
-          <SelectTrigger className={flatSelectTrigger}>
+          <SelectTrigger className={flatSelectTrigger + " mt-2"}>
             <SelectValue placeholder="Select type" />
           </SelectTrigger>
           <SelectContent>
@@ -67,26 +76,30 @@ export const Summary = ({ invoice }) => {
         <Label>
           Supplier <span className="text-red-600">*</span>
         </Label>
-        <Input defaultValue={invoice?.company} className={flatField} />
+        <Input
+          defaultValue={invoice?.company}
+          className={flatField + " mt-2"}
+        />
       </div>
 
       <div className="mt-4">
         <Label>Invoice / Ref #</Label>
-        <Input defaultValue={invoice?.invoiceNumber} className={flatField} />
+        <Input
+          defaultValue={invoice?.invoiceNumber}
+          className={flatField + " mt-2"}
+        />
       </div>
 
-
       <div className="grid grid-cols-2 gap-4 mt-4">
-    
         <div>
           <Label>
             Date <span className="text-red-600">*</span>
           </Label>
-          <div className="relative">
+          <div className="relative mt-2">
             <input
               ref={dateRef}
               type="date"
-              defaultValue={invoice?.date || "2025-06-20"}
+              defaultValue={formatDate(invoice?.date ? new Date(invoice.date) : defaultDate)}
               className={
                 "pr-8 " +
                 flatField +
@@ -104,14 +117,13 @@ export const Summary = ({ invoice }) => {
           </div>
         </div>
 
-
         <div>
           <Label>Due Date</Label>
-          <div className="relative">
+          <div className="relative mt-2">
             <input
               ref={dueDateRef}
               type="date"
-              defaultValue="2025-06-27"
+              defaultValue={formatDate(defaultDueDate)}
               className={
                 "pr-8 " +
                 flatField +
@@ -130,18 +142,17 @@ export const Summary = ({ invoice }) => {
         </div>
       </div>
 
-     
       <div className="grid grid-cols-2 gap-4 mt-4">
         <div>
           <Label>
             Total Amount <span className="text-red-600">*</span>
           </Label>
-          <Input defaultValue="$1,337.36" className={flatField} />
+          <Input defaultValue="$1,337.36" className={flatField + " mt-2"} />
         </div>
         <div>
           <Label>Currency</Label>
           <Select defaultValue="AUD">
-            <SelectTrigger className={flatSelectTrigger}>
+            <SelectTrigger className={flatSelectTrigger + " mt-2"}>
               <SelectValue placeholder="Select currency" />
             </SelectTrigger>
             <SelectContent>
@@ -156,17 +167,18 @@ export const Summary = ({ invoice }) => {
       <div className="mt-4">
         <Label>Tax Rate</Label>
         <Select defaultValue="GST on Expenses 10%">
-          <SelectTrigger className={flatSelectTrigger}>
+          <SelectTrigger className={flatSelectTrigger + " mt-2"}>
             <SelectValue placeholder="Select tax" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="GST on Expenses 10%">GST on Expenses 10%</SelectItem>
+            <SelectItem value="GST on Expenses 10%">
+              GST on Expenses 10%
+            </SelectItem>
             <SelectItem value="GST Free">GST Free</SelectItem>
           </SelectContent>
         </Select>
       </div>
 
-    
       <div className="mt-4 space-y-2">
         <div className="flex justify-between text-sm text-muted-foreground">
           <span>Subtotal</span>
@@ -187,9 +199,7 @@ export const Summary = ({ invoice }) => {
 
       <hr className="my-3 border-border" />
 
-     
       <div className="space-y-4 text-sm mt-4">
-        
         <div>
           <Label>Tags</Label>
           <Input
@@ -197,7 +207,7 @@ export const Summary = ({ invoice }) => {
             onChange={(e) => setInputTag(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder="Type tag & hit ↵ to add"
-            className={flatField + " mt-1"}
+            className={flatField + " mt-2"}
           />
           <div className="flex flex-wrap gap-2 mt-2 text-xs">
             {tags.map((tag, i) => (
@@ -206,7 +216,10 @@ export const Summary = ({ invoice }) => {
                 className="px-2 py-1 bg-muted border border-border rounded-full flex items-center gap-1"
               >
                 {tag}
-                <button onClick={() => removeTag(tag)} className="text-xs font-bold">
+                <button
+                  onClick={() => removeTag(tag)}
+                  className="text-xs font-bold"
+                >
                   ✕
                 </button>
               </span>

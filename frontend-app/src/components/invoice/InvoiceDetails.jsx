@@ -115,16 +115,16 @@ export const InvoiceDetails = ({
               </span>
             )}
           </div>
-          <div className="inline-flex border border-gray-300 rounded-md overflow-hidden">
+          <div className="inline-flex items-center justify-center border border-gray-300 rounded-lg overflow-hidden">
             <button
               onClick={handlePrevTab}
-              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50 border-r border-gray-300"
+              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50 border-r border-gray-300 focus:outline-none"
             >
               <ChevronLeft className="w-4 h-4 text-gray-700" />
             </button>
             <button
               onClick={handleNextTab}
-              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50"
+              className="flex items-center justify-center w-8 h-8 bg-white hover:bg-gray-50 focus:outline-none"
             >
               <ChevronRight className="w-4 h-4 text-gray-700" />
             </button>

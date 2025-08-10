@@ -154,7 +154,8 @@ export const InvoiceDocument = ({ invoice }) => {
   return (
     <div className="relative flex flex-col h-full">
 
-      <div className="flex items-center justify-between px-3 py-2 border-b border-gray-200 bg-white text-sm">
+      <div className="flex items-center justify-between px-3 py-2 border-l border-r border-gray-200 bg-white text-sm">
+
 
         <div className="flex items-center">
 

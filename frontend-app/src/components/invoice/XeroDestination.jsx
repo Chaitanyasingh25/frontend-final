@@ -16,19 +16,22 @@ export const XeroDestination = () => {
   const toggleOpen = () => setIsOpen((prev) => !prev);
 
   const flatField =
-    "h-10 w-full text-[15px] rounded-md border border-gray-300 bg-white " +
-    "outline-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus:border-gray-300";
+  "h-10 w-full text-[15px] rounded-md border border-gray-300 bg-white " +
+  "outline-none focus:outline-none focus:ring-0 focus:ring-offset-0 " +
+  "focus-visible:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 " +
+  "data-[state=open]:ring-0 data-[state=open]:ring-offset-0 " +
+  "shadow-none focus:shadow-none";
+
 
   return (
-    <div className="space-y-2">
-
+    <div className="space-y-3">
+     
       <h3 className="text-lg font-bold text-gray-800 px-1">Destinations</h3>
 
 
       <div className="rounded-lg bg-white p-4 shadow-sm border border-gray-200">
-
+        
         <div className="relative grid grid-cols-[auto,1fr,auto] grid-rows-[auto,auto,auto] gap-x-3">
-
           <img
             src="https://seeklogo.com/images/X/xero-logo-FD83A9B40F-seeklogo.com.png"
             alt="Xero"
@@ -39,12 +42,10 @@ export const XeroDestination = () => {
             Xero
           </div>
 
-
           <div className="col-start-2 row-start-2 mt-0.5 flex items-center gap-2 text-[13px] text-gray-600">
             <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-500 ring-2 ring-white shadow-[0_0_0_1px_rgba(16,185,129,0.35)]" />
             <span>Published on Jan 8, 2022 at 11:11 AM</span>
           </div>
-
 
           <button
             onClick={toggleOpen}
@@ -58,7 +59,6 @@ export const XeroDestination = () => {
             )}
           </button>
 
-
           <div className="col-start-2 row-start-3 mb-2 flex items-center text-[13px]">
             <Mail className="w-4 h-4 text-gray-600 mr-2" />
             <span>
@@ -66,7 +66,6 @@ export const XeroDestination = () => {
               <span className="text-gray-600">(vibhuti@finsoeasy.com)</span>
             </span>
           </div>
-
 
           <button className="col-start-3 mt-2 row-start-3 justify-self-end inline-flex items-center rounded-lg border border-gray-300 bg-white px-4 py-1.5 text-sm font-medium text-gray-800 hover:bg-gray-50 shadow-sm">
             View Purchases
@@ -76,13 +75,13 @@ export const XeroDestination = () => {
         <div className="mt-3 border-t border-gray-200" />
 
         {isOpen && (
-          <div className="space-y-5 pt-3">
-
-            <div className="flex items-center gap-2 text-[13px] text-gray-600">
-              <span className="font-medium text-gray-800">Set Preferences</span>
-              <span className="text-gray-400 text-s">ⓘ</span>
+          <div className="space-y-6 pt-4">
+        
+            <div className="flex items-center gap-2 text-[13px] font-medium text-gray-800">
+              Set Preferences <span className="text-gray-400 text-s">ⓘ</span>
             </div>
 
+    
             <div className="grid grid-cols-2 gap-4">
               <label className="flex items-center gap-2 text-sm">
                 <input type="checkbox" defaultChecked className="accent-blue-600" />
@@ -94,10 +93,9 @@ export const XeroDestination = () => {
               </label>
             </div>
 
-
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <Label className="text-sm">
+                <Label className="text-sm mb-1 block">
                   Publish as <span className="text-red-600">*</span>
                 </Label>
                 <Select defaultValue="Purchase">
@@ -111,7 +109,7 @@ export const XeroDestination = () => {
                 </Select>
               </div>
               <div>
-                <Label className="text-sm">
+                <Label className="text-sm mb-1 block">
                   Status <span className="text-red-600">*</span>
                 </Label>
                 <Select defaultValue="Awaiting Payment">
@@ -129,6 +127,7 @@ export const XeroDestination = () => {
 
             <div className="border-t border-gray-200" />
 
+         
             <div className="flex items-center justify-between">
               <Label className="font-medium text-sm text-gray-800">Line Items</Label>
               <div className="flex items-center rounded-md overflow-hidden text-sm border border-gray-300 bg-white">
@@ -139,23 +138,26 @@ export const XeroDestination = () => {
               </div>
             </div>
 
+         
             <div>
-              <Label className="flex items-center gap-1 text-sm">
+              <Label className="flex items-center gap-1 text-sm mb-1">
                 Contact<span className="text-red-600">*</span>
                 <span className="text-gray-400 text-s">ⓘ</span>
               </Label>
-              <Input defaultValue="Eye Dream" className={flatField + " mt-1"} />
+              <Input defaultValue="Eye Dream" className={flatField} />
             </div>
 
+      
             <div>
-              <Label className="flex items-center gap-1 text-sm">
+              <Label className="flex items-center gap-1 text-sm mb-1">
                 Customer<span className="text-gray-400 text-s">ⓘ</span>
               </Label>
-              <Input defaultValue="Eye Dream" className={flatField + " mt-1"} />
+              <Input defaultValue="Eye Dream" className={flatField} />
             </div>
 
+         
             <div>
-              <Label className="text-sm">
+              <Label className="text-sm mb-1 block">
                 Account Code <span className="text-red-600">*</span>
               </Label>
               <Select defaultValue="310 - Cost of Goods Sold">
@@ -173,19 +175,19 @@ export const XeroDestination = () => {
               </Select>
             </div>
 
-
             <div>
-              <Label className="text-sm">Description</Label>
+              <Label className="text-sm mb-1 block">Description</Label>
               <textarea
                 className="w-full h-28 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm outline-none focus:outline-none focus:ring-0 focus:border-gray-300"
                 defaultValue={`Your insurance policies are approaching renewal beginning in mid August. 
-                Please find attached all current schedules for your review. Could you please 
-                check each one and notify me if there are any changes or updates that need to 
-                be made at your earliest.`}
+Please find attached all current schedules for your review. Could you please 
+check each one and notify me if there are any changes or updates that need to 
+be made at your earliest.`}
               />
             </div>
 
-            <div className="flex items-center justify-between">
+          
+            <div className="flex items-center justify-between pt-2">
               <span className="flex items-center gap-2 text-sm font-medium cursor-pointer text-gray-800">
                 <i className="fa-regular fa-circle-question"></i>
                 Xero Configuration Support

@@ -69,17 +69,17 @@ export const InvoiceList = ({
 
   return (
     <div className="flex flex-col h-full bg-white">
-      <div className="px-4 pt-4 pb-3">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
-          <Input
-            placeholder="Search..."
-            className="pl-10 pr-3 py-2 text-sm"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-          />
-        </div>
-      </div>
+  <div className="px-4 pt-3 pb-2">
+    <div className="relative w-full max-w-[280px]"> 
+      <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
+      <Input
+        placeholder="Search..."
+        className="pl-8 pr-2 py-1 h-8 text-sm rounded-md" 
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+      />
+    </div>
+  </div>
 
       <div className="flex-1 overflow-y-auto pb-6 pr-2 scrollbar-hide">
   {filteredInvoices.length === 0 ? (
@@ -93,8 +93,8 @@ export const InvoiceList = ({
         onClick={() => onSelectInvoice(invoice)}
         className={`flex flex-col cursor-pointer transition-colors ${
           selectedInvoiceId === invoice.id
-            ? "border-l-4 border-blue-600 bg-gray-100 pl-3 pr-4 py-3 rounded-r-lg"
-            : "pl-4 pr-4 py-3 border border-border rounded-lg hover:bg-muted/50"
+            ? "border-l-4 border-blue-600 bg-gray-100 pl-3 pr-4 py-3 "
+            : "pl-4 pr-4 py-3 border border-border hover:bg-muted/50"
         }`}
       >
         <div className="flex items-start justify-between mb-1">
